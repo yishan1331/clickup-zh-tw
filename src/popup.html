@@ -8,24 +8,35 @@
 <body>
   <header>
     <h1>ClickUp 繁體中文化</h1>
-    <span class="version">v0.1.0</span>
+    <span class="version">v0.2.0</span>
   </header>
 
-  <section class="toggle-row">
-    <label class="switch">
-      <input type="checkbox" id="toggle" />
-      <span class="slider"></span>
-    </label>
-    <span id="status" class="status">啟用中</span>
+  <nav class="tabs">
+    <button class="tab active" data-tab="main">設定</button>
+    <button class="tab" data-tab="dict">我的字典 <span id="dict-count" class="badge">0</span></button>
+  </nav>
+
+  <section id="tab-main" class="tab-panel active">
+    <div class="toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+      <span id="status" class="status">啟用中</span>
+    </div>
+    <p class="hint">切換後會重新載入 ClickUp 分頁以套用變更。</p>
+    <p class="hint">💡 在 ClickUp 頁面上選取英文 → 右鍵「加入 ClickUp 中文翻譯」即可補字典。</p>
   </section>
 
-  <section class="info">
-    <p>切換後會重新載入 ClickUp 分頁以套用變更。</p>
+  <section id="tab-dict" class="tab-panel">
+    <div class="dict-toolbar">
+      <input type="search" id="dict-search" placeholder="搜尋我的字典..." />
+      <button id="dict-clear" class="danger">全部清除</button>
+    </div>
+    <div id="dict-list" class="dict-list">
+      <p class="empty">尚未新增任何翻譯</p>
+    </div>
   </section>
-
-  <footer>
-    <button id="report">回報漏翻 / 誤譯</button>
-  </footer>
 
   <script src="popup.js"></script>
 </body>

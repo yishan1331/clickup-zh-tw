@@ -1,13 +1,16 @@
 {
   "manifest_version": 3,
   "name": "ClickUp 繁體中文化",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "將 ClickUp 介面即時翻譯為繁體中文",
-  "permissions": ["storage"],
+  "permissions": ["storage", "contextMenus", "scripting"],
   "host_permissions": [
     "https://app.clickup.com/*",
     "https://*.clickup.com/*"
   ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -16,6 +19,7 @@
       ],
       "js": [
         "dictionaries/zh-TW.js",
+        "dictionaries/patterns.js",
         "src/content.js"
       ],
       "run_at": "document_start",
