@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ClickUp 繁體中文化",
+  "version": "0.1.0",
+  "description": "將 ClickUp 介面即時翻譯為繁體中文",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://app.clickup.com/*",
+    "https://*.clickup.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.clickup.com/*",
+        "https://*.clickup.com/*"
+      ],
+      "js": [
+        "dictionaries/zh-TW.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "ClickUp 繁體中文化",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

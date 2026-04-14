@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <title>ClickUp 繁體中文化</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>ClickUp 繁體中文化</h1>
+    <span class="version">v0.1.0</span>
+  </header>
+
+  <section class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" id="toggle" />
+      <span class="slider"></span>
+    </label>
+    <span id="status" class="status">啟用中</span>
+  </section>
+
+  <section class="info">
+    <p>切換後會重新載入 ClickUp 分頁以套用變更。</p>
+  </section>
+
+  <footer>
+    <button id="report">回報漏翻 / 誤譯</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
