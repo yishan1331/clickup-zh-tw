@@ -29,7 +29,16 @@
       for (const p of PATTERNS) {
         const m = trimmed.match(p.re);
         if (m) {
-          out = p.out.replace(/\$(\d+)/g, (_, i) => m[Number(i)] ?? "");
+          // 遞迴翻譯每個捕獲組：先嘗試 lookup(捕獲值)，失敗才用原字串。
+          // 這讓例如「Refreshed: 5 minutes ago」的「5 minutes ago」也會被翻譯。
+          out = p.out.replace(/\$(\d+)/g, (_, i) => {
+            const group = m[Number(i)];
+            if (group == null) return "";
+            const nested = lookup(group);
+            if (nested == null) return group;
+            // lookup 會保留前後空白；這裡要乾淨的結果
+            return nested.trim();
+          });
           break;
         }
       }

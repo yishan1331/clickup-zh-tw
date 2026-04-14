@@ -91,5 +91,76 @@ window.__CLICKUP_ZH_TW_PATTERNS__ = [
 
   // ===== 「— you」私訊標記 =====
   { re: /^—\s+you$/i, out: "— 你" },
-  { re: /^-\s+you$/i, out: "- 你" }
+  { re: /^-\s+you$/i, out: "- 你" },
+
+  // ===== 2026-04 新增：收件匣 / 分頁數字 =====
+  // 收件匣分頁「8 unread」已在最上方。
+  // 「N selected」/「N Docs selected」
+  { re: /^(\d+)\s+Docs?\s+selected$/i, out: "已選擇 $1 份文件" },
+  { re: /^(\d+)\s+selected$/i, out: "已選擇 $1 項" },
+  { re: /^(\d+)\s+Cleared$/i, out: "已清除 $1 項" },
+
+  // 「All Users (N)」/「All Tasks (N)」等總數
+  { re: /^All\s+Users\s+\((\d+)\)$/i, out: "所有使用者 ($1)" },
+  { re: /^All\s+Tasks?\s+\((\d+)\)$/i, out: "所有任務 ($1)" },
+  { re: /^All\s+Docs?\s+\((\d+)\)$/i, out: "所有文件 ($1)" },
+  { re: /^My\s+Tasks?\s+\((\d+)\)$/i, out: "我的任務 ($1)" },
+
+  // 匯入 / 使用量進度
+  { re: /^(\d+)\s+of\s+(\d+)\s+docs?\s+imported$/i, out: "已匯入 $1 份文件（共 $2 份）" },
+  { re: /^(\d+)\s+of\s+(\d+)\s+tasks?\s+imported$/i, out: "已匯入 $1 個任務（共 $2 個）" },
+  { re: /^(\d+)\s+of\s+(\d+)\s+uses?$/i, out: "$1 / $2 次使用" },
+  { re: /^(\d+)\s+used\s+out\s+of\s+(\d+)$/i, out: "已使用 $1 / $2" },
+  { re: /^of\s+(\d+)\s+Task\s+Types?\s+used$/i, out: "/ 共 $1 個任務類型已使用" },
+
+  // 閒置 / 剩餘
+  { re: /^inactive\s+for\s+(\d+)\s+days?$/i, out: "閒置 $1 天" },
+  { re: /^inactive\s+for\s+(\d+)\s+hours?$/i, out: "閒置 $1 小時" },
+  { re: /^(\d+)\s+days?\s+left$/i, out: "剩 $1 天" },
+  { re: /^(\d+)\s+hours?\s+left$/i, out: "剩 $1 小時" },
+
+  // 重新整理時間
+  { re: /^Refreshed:\s*just\s+now$/i, out: "剛剛更新" },
+  { re: /^Refreshed:\s*(.+)$/i, out: "已重新整理：$1" },
+  { re: /^Last\s+updated\s*:?\s*(.+)$/i, out: "最後更新：$1" },
+  { re: /^Updated\s+(\d+)\s+(seconds?|minutes?|hours?|days?|weeks?|months?)\s+ago$/i, out: "$1 $2 前更新" },
+
+  // 頻道 / 檢視計數
+  { re: /^(\d+)\s+views?$/i, out: "$1 個檢視" },
+  { re: /^(\d+)\s+channels?$/i, out: "$1 個頻道" },
+  { re: /^(\d+)\s+agents?$/i, out: "$1 個代理" },
+  { re: /^(\d+)\s+docs?$/i, out: "$1 份文件" },
+
+  // 「Last N Days」篩選
+  { re: /^Last\s+(\d+)\s+Days?$/i, out: "近 $1 天" },
+  { re: /^Last\s+(\d+)\s+Weeks?$/i, out: "近 $1 週" },
+  { re: /^Last\s+(\d+)\s+Months?$/i, out: "近 $1 個月" },
+  { re: /^Last\s+(\d+)\s+Hours?$/i, out: "近 $1 小時" },
+  { re: /^Next\s+(\d+)\s+Days?$/i, out: "未來 $1 天" },
+  { re: /^Next\s+(\d+)\s+Weeks?$/i, out: "未來 $1 週" },
+
+  // 分頁
+  { re: /^Page\s+(\d+)\s+of\s+(\d+)$/i, out: "第 $1 頁，共 $2 頁" },
+  { re: /^Page\s+(\d+)$/i, out: "第 $1 頁" },
+
+  // 點數 / 儲存空間
+  { re: /^(\d+)\s+credits?$/i, out: "$1 點" },
+  { re: /^\+([\d,]+)\s+bonus$/i, out: "+$1 贈送" },
+  { re: /^You\s+have\s+used\s+([\d.]+)\s*\/\s*(\d+)\s*(MB|GB|KB)\s*\.$/i, out: "你已使用 $1 / $2 $3。" },
+
+  // 價錢格式（輸出單一 $ 需寫 $$ — 因為內容腳本會做 /\$(\d+)/ 替換）
+  { re: /^\$?([\d,]+(?:\.\d+)?)\s*\/\s*(?:user|member)\s*\/\s*month$/i, out: "$$1 / 成員 / 月" },
+  { re: /^\$?([\d,]+(?:\.\d+)?)\s*\/\s*(?:user|member)\s*\/\s*year$/i, out: "$$1 / 成員 / 年" },
+
+  // 通知 / Inbox 其他訊息模板（名稱保留原文）
+  { re: /^(.+?)\s+shared\s+(.+?)\s+with\s+you$/i, out: "$1 與你分享了 $2" },
+  { re: /^(.+?)\s+invited\s+you\s+to\s+(.+)$/i, out: "$1 邀請你加入 $2" },
+  { re: /^(.+?)\s+requested\s+access\s+to\s+(.+)$/i, out: "$1 要求存取 $2" },
+  { re: /^(.+?)\s+approved\s+(.+)$/i, out: "$1 已核准 $2" },
+  { re: /^(.+?)\s+denied\s+(.+)$/i, out: "$1 已拒絕 $2" },
+
+  // 工時
+  { re: /^(\d+)h\s+(\d+)m$/i, out: "$1 小時 $2 分" },
+  { re: /^(\d+)\s+hours?\s+(\d+)\s+minutes?$/i, out: "$1 小時 $2 分" },
+  { re: /^(\d+)\s+minutes?$/i, out: "$1 分鐘" }
 ];
